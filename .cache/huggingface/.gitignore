@@ -1,0 +1,14 @@
+# Ignore virtual environments
+venv/
+
+# Ignore cache
+__pycache__/
+*.pyc
+
+# Ignore large model files
+*.keras
+*.h5
+*.pkl
+
+# Ignore environment files
+.env

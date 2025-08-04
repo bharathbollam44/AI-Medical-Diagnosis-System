@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🩺 AI Medical Diagnosis System</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+:root {
+--primary-color: #3f51b5;
+--primary-hover: #303f9f;
+--accent-color: #ff9800;
+--background-light: #e8eaf6;
+--background-dark: #c5cae9;
+--text-dark: #333;
+--text-light: #fff;
+--card-bg: #ffffff;
+--shadow-light: rgba(0, 0, 0, 0.1);
+--shadow-strong: rgba(0, 0, 0, 0.2);
+--border-radius: 12px;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, var(--background-light), var(--background-dark));
+    margin: 0;
+    padding: 0;
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+h1 {
+    margin-top: 40px;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+    font-size: 2.8em;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 2px var(--shadow-light);
+}
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    width: 90%;
+    max-width: 1200px;
+}
+.card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    width: clamp(280px, 45vw, 450px);
+    box-shadow: 0 10px 30px var(--shadow-strong);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+.card h2 {
+    color: var(--primary-color);
+    font-size: 1.8em;
+    margin-top: 0;
+    margin-bottom: 15px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 10px;
+}
+.card h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 50px;
+    height: 3px;
+    background-color: var(--accent-color);
+    border-radius: 2px;
+}
+form {
+    margin-bottom: 20px;
+}
+.checkbox-group {
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+.checkbox-group::-webkit-scrollbar {
+    width: 8px;
+}
+.checkbox-group::-webkit-scrollbar-track {
+    background: var(--background-light);
+    border-radius: 10px;
+}
+.checkbox-group::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+.checkbox-group::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+}
+.checkbox-group label {
+    display: block;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+.checkbox-group label:hover {
+    background-color: var(--background-light);
+}
+.checkbox-group input[type="checkbox"] {
+    margin-right: 12px;
+    transform: scale(1.3);
+    accent-color: var(--primary-color);
+}
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px dashed var(--primary-color);
+    border-radius: 8px;
+    background-color: var(--background-light);
+    color: var(--primary-color);
+    font-size: 1em;
+    cursor: pointer;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+input[type="file"]::file-selector-button {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: background-color 0.3s ease;
+}
+input[type="file"]::file-selector-button:hover {
+    background-color: var(--primary-hover);
+}
+input[type="file"]:hover {
+    border-color: var(--primary-hover);
+    background-color: var(--background-dark);
+}
+button {
+    padding: 12px 25px;
+    background: var(--primary-color);
+    color: var(--text-light);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.2s ease;
+    width: 100%;
+    margin-top: 0px;
+}
+button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+.results {
+    background-color: var(--background-light);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-top: 25px;
+    box-shadow: inset 0 2px 5px var(--shadow-light);
+    text-align: left;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.results h3 {
+    color: var(--primary-color);
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 15px;
+    text-align: center;
+}
+.results ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+.results ul li {
+    background-color: var(--card-bg);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.results ul li b {
+    font-size: 1.1em;
+    color: var(--primary-color);
+}
+.results ul li i {
+    font-size: 0.9em;
+    color: #555;
+}
+.placeholder-visual {
+    margin: 20px 0;
+}
+.placeholder-visual img {
+    max-width: 100px;
+    height: auto;
+    opacity: 0.6;
+}
+.placeholder-visual .fa-icon {
+    font-size: 60px;
+    color: var(--primary-color);
+    opacity: 0.5;
+}
+.results p.placeholder-text {
+    color: #777;
+    font-style: italic;
+    text-align: center;
+    margin: 10px auto;
+    max-width: 80%;
+}
+.loader {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    display: none;
+    margin: 20px auto 0 auto;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2em;
+    }
+    .container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .card {
+        width: 90%;
+        max-width: 450px;
+        margin-bottom: 20px;
+    }
+}
+</style>
+</head>
+<body>
+<h1>🩺 AI Medical Diagnosis System</h1>
+<div class="container">
+    <div class="card">
+        <h2>🤒 Symptom Checker</h2>
+        <form id="symptomForm" method="POST" action="/">
+            <div class="checkbox-group">
+                {% for symptom in symptoms %}
+                    <label>
+                        <input type="checkbox" name="symptoms" value="{{ symptom }}"> {{ symptom.title() }}
+                    </label>
+                {% endfor %}
+            </div>
+            <button type="submit">Predict Disease</button>
+        </form>
+        <div id="symptomLoader" class="loader"></div>
+        <div class="results" id="symptomResults">
+            {% if predictions %}
+                <h3>🧠 Possible Diseases:</h3>
+                <ul>
+                    {% for pred in predictions %}
+                        <li>
+                            <b>{{ pred.disease }}</b> ({{ pred.probability }}%)
+                            <i>Treatment: {{ pred.treatment }}</i>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="placeholder-visual">
+                    <i class="fas fa-notes-medical fa-icon"></i>
+                </div>
+                <p class="placeholder-text">Select symptoms to receive potential diagnoses.</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="card">
+        <h2>📸 Upload Skin Image</h2>
+        <form id="imageForm" method="POST" action="/predict" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required>
+            <button type="submit">Predict</button>
+        </form>
+        <div id="imageLoader" class="loader"></div>
+        <div class="results" id="imageResults">
+            {% if image_prediction %}
+                <h3>🖼️ Skin Disease Prediction:</h3>
+                <p>{{ image_prediction }}</p>
+            {% else %}
+                <div class="placeholder-visual">
+                    <i class="fas fa-camera fa-icon"></i>
+                </div>
+                <p class="placeholder-text">Upload a skin image for AI analysis.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<script>
+document.getElementById('symptomForm').addEventListener('submit', function() {
+    document.getElementById('symptomLoader').style.display = 'block';
+    this.querySelector('button[type="submit"]').disabled = true;
+    const placeholderVisual = document.querySelector('#symptomResults .placeholder-visual');
+    const placeholderText = document.querySelector('#symptomResults .placeholder-text');
+    if (placeholderVisual) placeholderVisual.style.display = 'none';
+    if (placeholderText) placeholderText.style.display = 'none';
+});
+document.getElementById('imageForm').addEventListener('submit', function() {
+    document.getElementById('imageLoader').style.display = 'block';
+    this.querySelector('button[type="submit"]').disabled = true;
+    const placeholderVisual = document.querySelector('#imageResults .placeholder-visual');
+    const placeholderText = document.querySelector('#imageResults .placeholder-text');
+    if (placeholderVisual) placeholderVisual.style.display = 'none';
+    if (placeholderText) placeholderText.style.display = 'none';
+});
+window.onload = function() {
+    document.getElementById('symptomLoader').style.display = 'none';
+    document.getElementById('imageLoader').style.display = 'none';
+    const symptomButton = document.getElementById('symptomForm')?.querySelector('button[type="submit"]');
+    if (symptomButton) {
+        symptomButton.disabled = false;
+    }
+    const imageButton = document.getElementById('imageForm')?.querySelector('button[type="submit"]');
+    if (imageButton) {
+        imageButton.disabled = false;
+    }
+};
+document.addEventListener('DOMContentLoaded', function() {
+    if (document.querySelector('#symptomResults ul li')) {
+        const placeholderVisual = document.querySelector('#symptomResults .placeholder-visual');
+        const placeholderText = document.querySelector('#symptomResults .placeholder-text');
+        if (placeholderVisual) placeholderVisual.style.display = 'none';
+        if (placeholderText) placeholderText.style.display = 'none';
+    }
+    const imagePredictionParagraph = document.querySelector('#imageResults p:not(.placeholder-text)');
+    if (imagePredictionParagraph && imagePredictionParagraph.innerText.trim() !== "") {
+        const placeholderVisual = document.querySelector('#imageResults .placeholder-visual');
+        const placeholderText = document.querySelector('#imageResults .placeholder-text');
+        if (placeholderVisual) placeholderVisual.style.display = 'none';
+        if (placeholderText) placeholderText.style.display = 'none';
+    }
+});
+</script>
+</body>
+</html>
